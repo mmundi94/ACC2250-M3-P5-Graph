@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contribution Margin Formulas</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #263648;
+    }
+
+    body {
+      padding: 14px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .header {
+      margin-bottom: 13px;
+    }
+
+    .header h1 {
+      margin: 0 0 5px;
+      font-size: 20px;
+      line-height: 1.3;
+      color: #263648;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #68788a;
+    }
+
+    .formula-card {
+      border: 1px solid #dce7ef;
+      border-radius: 10px;
+      background: #fbfdff;
+      margin-bottom: 11px;
+      overflow: hidden;
+    }
+
+    .formula-main {
+      padding: 15px 16px 13px;
+    }
+
+    .formula-name {
+      margin: 0 0 11px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #48647c;
+    }
+
+    .formula {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      line-height: 1.35;
+      color: #1f3346;
+    }
+
+    .formula-symbol {
+      font-style: italic;
+    }
+
+    /* Mathematical fraction */
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      text-align: center;
+      line-height: 1.15;
+      min-width: 150px;
+    }
+
+    .numerator {
+      width: 100%;
+      padding: 0 7px 4px;
+      border-bottom: 1.5px solid #263648;
+      white-space: nowrap;
+    }
+
+    .denominator {
+      width: 100%;
+      padding: 4px 7px 0;
+      white-space: nowrap;
+    }
+
+    .example-button {
+      margin-top: 13px;
+      padding: 7px 11px;
+      border: 1px solid #cbdde9;
+      border-radius: 6px;
+      background: #f2f8fc;
+      color: #355970;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .example-button:hover {
+      background: #e8f3f9;
+    }
+
+    .example-button:focus {
+      outline: 2px solid #7fa8c2;
+      outline-offset: 2px;
+    }
+
+    .example {
+      display: none;
+      border-top: 1px solid #e3ebf1;
+      background: #f7fafc;
+      padding: 12px 16px 14px;
+    }
+
+    .example.open {
+      display: block;
+    }
+
+    .example-title {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #718196;
+    }
+
+    .example-formula {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      color: #263648;
+    }
+
+    .example-result {
+      margin-top: 8px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #617286;
+    }
+
+    .small-fraction {
+      min-width: 110px;
+      font-size: 17px;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 10px;
+      }
+
+      .header h1 {
+        font-size: 18px;
+      }
+
+      .formula {
+        font-size: 18px;
+      }
+
+      .fraction {
+        min-width: 130px;
+      }
+
+      .formula-main {
+        padding: 13px;
+      }
+
+      .example {
+        padding: 11px 13px 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header class="header">
+      <h1>Contribution Margin Formulas</h1>
+      <p>
+        Select a formula to view an illustrative calculation.
+      </p>
+    </header>
+
+
+    <!-- Formula 1 -->
+    <section class="formula-card">
+
+      <div class="formula-main">
+
+        <div class="formula-name">
+          Contribution Margin
+        </div>
+
+        <div class="formula">
+          <span class="formula-symbol">Contribution Margin</span>
+          <span>=</span>
+          <span>Sales</span>
+          <span>−</span>
+          <span>Variable Costs</span>
+        </div>
+
+        <button
+          class="example-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="example1"
+        >
+          Show Example
+        </button>
+
+      </div>
+
+      <div class="example" id="example1">
+
+        <div class="example-title">
+          Illustrative Example
+        </div>
+
+        <div class="example-formula">
+          <span>$50,000</span>
+          <span>−</span>
+          <span>$30,000</span>
+          <span>=</span>
+          <strong>$20,000</strong>
+        </div>
+
+        <div class="example-result">
+          If sales are $50,000 and variable costs are $30,000,
+          the contribution margin is $20,000.
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Formula 2 -->
+    <section class="formula-card">
+
+      <div class="formula-main">
+
+        <div class="formula-name">
+          Contribution Margin per Unit
+        </div>
+
+        <div class="formula">
+          <span class="formula-symbol">Contribution Margin per Unit</span>
+          <span>=</span>
+          <span>Selling Price per Unit</span>
+          <span>−</span>
+          <span>Variable Cost per Unit</span>
+        </div>
+
+        <button
+          class="example-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="example2"
+        >
+          Show Example
+        </button>
+
+      </div>
+
+      <div class="example" id="example2">
+
+        <div class="example-title">
+          Illustrative Example
+        </div>
+
+        <div class="example-formula">
+          <span>$50</span>
+          <span>−</span>
+          <span>$30</span>
+          <span>=</span>
+          <strong>$20 per unit</strong>
+        </div>
+
+        <div class="example-result">
+          If a unit sells for $50 and has a variable cost of $30,
+          each unit contributes $20 toward fixed costs and profit.
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Formula 3 -->
+    <section class="formula-card">
+
+      <div class="formula-main">
+
+        <div class="formula-name">
+          Contribution Margin Ratio
+        </div>
+
+        <div class="formula">
+
+          <span class="formula-symbol">Contribution Margin Ratio</span>
+
+          <span>=</span>
+
+          <span class="fraction" aria-label="Contribution Margin divided by Sales">
+            <span class="numerator">Contribution Margin</span>
+            <span class="denominator">Sales</span>
+          </span>
+
+        </div>
+
+        <button
+          class="example-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="example3"
+        >
+          Show Example
+        </button>
+
+      </div>
+
+      <div class="example" id="example3">
+
+        <div class="example-title">
+          Illustrative Example
+        </div>
+
+        <div class="example-formula">
+
+          <span class="fraction small-fraction" aria-label="20,000 divided by 50,000">
+            <span class="numerator">$20,000</span>
+            <span class="denominator">$50,000</span>
+          </span>
+
+          <span>=</span>
+          <span>0.40</span>
+          <span>=</span>
+          <strong>40%</strong>
+
+        </div>
+
+        <div class="example-result">
+          A 40% contribution margin ratio means that 40 cents of each
+          sales dollar contributes toward fixed costs and profit.
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script>
+    const buttons = document.querySelectorAll(".example-button");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", function () {
+
+        const exampleId = this.getAttribute("aria-controls");
+        const example = document.getElementById(exampleId);
+        const isOpen = example.classList.contains("open");
+
+        example.classList.toggle("open");
+
+        this.setAttribute("aria-expanded", String(!isOpen));
+        this.textContent = isOpen ? "Show Example" : "Hide Example";
+      });
+    });
+  </script>
+
+</body>
+</html>
